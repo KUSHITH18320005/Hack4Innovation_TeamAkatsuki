@@ -94,8 +94,8 @@ def analyze_avc(text: str) -> list[str]:
 
 # --- 2. TGCN (Conversation Pattern Simulation) ---
 THREAT_PATTERNS = [
-    (["urgent", "now", "immediately", "today"], ["block", "suspend", "arrest", "jail"]),
-    (["cbi", "police", "trai", "customs"], ["money", "fine", "pay", "transfer"]),
+    (["urgent", "now", "immediately", "today", "fast"], ["block", "suspend", "arrest", "jail"]),
+    (["cbi", "police", "trai", "customs", "fed", "officer"], ["money", "fine", "pay", "transfer", "arrest", "jail", "digital arrest"]),
     (["bank", "account", "card"], ["blocked", "suspected", "verify", "otp"])
 ]
 
