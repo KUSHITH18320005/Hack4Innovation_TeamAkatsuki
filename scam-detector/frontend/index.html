@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Shield - Mobile</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Phone Mockup -->
+    <div class="phone-frame">
+        <div class="notch"></div>
+        
+        <div class="app-screen">
+            <header class="app-header">
+                <div class="logo">
+                    <span class="shield-icon">🛡️</span>
+                    <h1>Digital Shield</h1>
+                </div>
+                <div class="listener-status">
+                    <div class="pulse-dot active"></div>
+                    <span>Listener Active</span>
+                </div>
+            </header>
+
+            <!-- Pre/Post-payment Panic Bar (Hidden initially) -->
+            <div id="panic-bar" class="panic-bar hidden">
+                <p>Realized this is a scam? Slide to call Cyber Cell (1930) and adapt models.</p>
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="0" id="panic-slider" class="panic-slider">
+                    <span class="slider-label">Slide to Call & Report</span>
+                </div>
+            </div>
+
+            <main class="dashboard">
+                <div class="radar-container">
+                    <div id="radar-circle" class="radar safe">
+                        <div class="score-display">
+                            <span id="risk-score">0</span><span class="max-score">/10</span>
+                        </div>
+                        <p id="risk-status">ALL CLEAR</p>
+                    </div>
+                </div>
+
+                <div class="modules-container glass">
+                    <div class="module">
+                        <h3>AVC <small>(Keywords)</small></h3>
+                        <div id="avc-results" class="results-list">
+                            <span class="empty-state">No triggers</span>
+                        </div>
+                    </div>
+                    <div class="module">
+                        <h3>TGCN <small>(Patterns)</small></h3>
+                        <div id="tgcn-results" class="results-list">
+                            <span class="empty-state">No patterns</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-scans">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3>Recent Scans</h3>
+                        <!-- Report Button moved inside the app -->
+                        <button id="report-btn" class="report-app-btn" title="Train Bloom Filter">🚨 Report Scam</button>
+                    </div>
+                    <div id="scan-history" class="history-list">
+                        <div class="history-item safe">System started up. Listening for SMS/WhatsApp...</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Simulated Notification Popup -->
+        <div id="notification-popup" class="notification hidden">
+            <div class="notif-header">
+                <span class="app-icon">💬</span>
+                <span class="app-name">Messages</span>
+                <span class="time">now</span>
+            </div>
+            <div class="notif-body">
+                <strong>Unknown Sender</strong>
+                <p id="notif-text">Sample message</p>
+            </div>
+            <div id="notif-badge" class="shield-badge hidden">🛡️ Scanning...</div>
+        </div>
+
+        <!-- Emergency Lock Mode Overlay -->
+        <div id="emergency-lock" class="lock-screen hidden">
+            <div class="lock-content">
+                <div class="warning-icon">⚠️</div>
+                <h2>EMERGENCY LOCK</h2>
+                <h3>High Risk Payment Detected</h3>
+                <p class="lock-msg">This transaction matches active scam profiles targeting citizens. We have frozen this action to protect your funds.</p>
+                
+                <div class="timer-box">
+                    <p>Please take a moment to think.</p>
+                    <div class="countdown" id="lock-timer">30</div>
+                    <p class="small-text">(Tap timer to skip for demo)</p>
+                </div>
+
+                <button id="dismiss-lock-btn" class="dismiss-btn" disabled>Proceed to Payment</button>
+                <button id="cancel-payment-btn" class="cancel-btn">Abort Transaction (Safe)</button>
+            </div>
+        </div>
+
+        <!-- Phone Call Screen Overlay -->
+        <div id="call-screen" class="lock-screen hidden" style="background: rgba(15, 23, 42, 0.95); z-index: 4000;">
+            <div class="lock-content">
+                <div class="warning-icon pulse" style="animation: pulse 1s infinite alternate;">📞</div>
+                <h2 style="color: var(--text-primary);">Calling 1930...</h2>
+                <h3 style="color: var(--accent-safe); margin-bottom: 25px;">National Cyber Crime Portal</h3>
+                <p class="lock-msg">Your authorities are being contacted.</p>
+                <p class="lock-msg" style="color: var(--accent-safe); font-size: 0.85rem;">Simultaneously hashing the scammer's vocabulary into the global Bloom filter to protect others.</p>
+                
+                <button class="cancel-btn" onclick="document.getElementById('call-screen').classList.add('hidden')" style="border-color: var(--text-secondary); color: var(--text-secondary); margin-top:20px;">End Call</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simulator Controls (Outside the phone) -->
+    <div class="simulator-controls glass">
+        <h2>🛠️ Presentation Simulator</h2>
+        <p>Use this to simulate an incoming notification to the phone.</p>
+        <div class="input-group">
+            <input type="text" id="sim-input" placeholder="Enter fake scam message..." value="CBI calling, your account will be blocked urgently!">
+            <button id="sim-btn">Send Notification</button>
+        </div>
+        <div class="quick-tests">
+            <button class="small-btn" onclick="document.getElementById('sim-input').value='Hey mom, can you call me later?';">Safe Msg</button>
+            <button class="small-btn" onclick="document.getElementById('sim-input').value='TRAI Notice: Your SIM will be blocked today due to pending FIR. Click here to verify OTP urgently.';">Severe Scam</button>
+        </div>
+    </div>
+
+    <!-- AI Training Toast Notification -->
+    <div id="toast-notif" class="toast hidden">
+        <span class="toast-icon">🧠</span>
+        <div class="toast-text">
+            <strong>Bloom Filter Updated</strong>
+            <p>New vocabulary hashed to memory.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
